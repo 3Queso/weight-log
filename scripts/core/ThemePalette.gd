@@ -1,6 +1,5 @@
-
-class_name ThemePalette
 extends RefCounted
+class_name ThemePalette
 
 ## LIGHT PALETTE
 const LIGHT: Dictionary = {

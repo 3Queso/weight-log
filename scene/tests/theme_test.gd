@@ -1,3 +1,4 @@
+
 extends Control
 
 ## NODE REFERENCES
@@ -5,26 +6,38 @@ extends Control
 @onready var dark_switch: CheckButton = %DarkSwitch
 @onready var goal_option: OptionButton = %GoalOption
 @onready var illustration: TextureRect = %Illustration
+@onready var pwa_status: Label = %PWAStatus
+@onready var install_button: Button = %InstallButton
+@onready var reload_button: Button = %ReloadButton
+@onready var install_dialog: AcceptDialog = %InstallDialog
 
 ## INITIALIZATION
 func _ready() -> void:
 	ThemeManager.apply_theme(self)
 	ThemeManager.theme_changed.connect(_on_theme_changed)
-
 	theme_toggle.pressed.connect(ThemeManager.toggle_theme)
 	dark_switch.toggled.connect(ThemeManager.set_dark_mode)
+	setup_goals()
+	setup_pwa()
+	refresh_theme()
 
+func setup_goals() -> void:
 	goal_option.clear()
 	goal_option.add_item("Lose weight")
 	goal_option.add_item("Maintain weight")
 	goal_option.add_item("Gain weight")
 	goal_option.select(1)
 
-	refresh_theme()
+func setup_pwa() -> void:
+	install_button.pressed.connect(_on_install_pressed)
+	reload_button.pressed.connect(WebManager.reload_application)
+	WebManager.status_changed.connect(refresh_pwa)
+	refresh_pwa()
 
 ## THEME EVENTS
 func _on_theme_changed(new_theme: Theme, _dark_mode: bool) -> void:
 	theme = new_theme
+	install_dialog.theme = new_theme
 	refresh_theme()
 
 func refresh_theme() -> void:
@@ -33,3 +46,40 @@ func refresh_theme() -> void:
 	theme_toggle.icon = ThemeManager.get_icon("light_mode" if dark else "dark_mode")
 	dark_switch.set_pressed_no_signal(dark)
 	illustration.texture = ThemeManager.get_illustration("welcome_hero")
+	install_dialog.theme = theme
+
+## PWA EVENTS
+func _on_install_pressed() -> void:
+	if WebManager.can_install():
+		WebManager.request_install()
+		return
+	install_dialog.dialog_text = WebManager.get_install_instructions()
+	install_dialog.popup_centered(Vector2i(440, 280))
+
+func refresh_pwa() -> void:
+	var status := WebManager.get_status()
+	pwa_status.text = "\n".join([
+		"Platform: " + ("Web" if status.web else "Native"),
+		"Browser: " + status.browser,
+		"Connection: " + ("Online" if status.online else "Offline"),
+		"Offline cache: " + ("Ready" if status.offline_ready else "Not ready"),
+		"Display: " + ("Standalone" if status.standalone else "Browser"),
+		"Install prompt: " + ("Available" if status.install_available else "Unavailable"),
+		"Secure context: " + ("Yes" if status.secure_context else "No")
+	])
+	if not status.error.is_empty():
+		pwa_status.text += "\nError: " + status.error
+	reload_button.disabled = not WebManager.is_web()
+	refresh_install_button()
+
+func refresh_install_button() -> void:
+	install_button.disabled = not WebManager.is_web() or WebManager.is_standalone()
+	if WebManager.is_standalone():
+		install_button.text = "Application installed"
+		install_button.icon = ThemeManager.get_icon("check")
+	elif WebManager.can_install():
+		install_button.text = "Install WeightLog"
+		install_button.icon = ThemeManager.get_icon("install")
+	else:
+		install_button.text = "How to install WeightLog"
+		install_button.icon = ThemeManager.get_icon("info")

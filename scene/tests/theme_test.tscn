@@ -170,9 +170,47 @@ show_percentage = false
 [node name="TestSlider" type="HSlider" parent="Background/Scroll/Content/ProgressCard/ProgressContent" unique_id=1593985614]
 layout_mode = 2
 
+[node name="PWACard" type="PanelContainer" parent="Background/Scroll/Content" unique_id=1487436736]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="PWAContent" type="VBoxContainer" parent="Background/Scroll/Content/PWACard" unique_id=1161470023]
+layout_mode = 2
+
+[node name="PWATitle" type="Label" parent="Background/Scroll/Content/PWACard/PWAContent" unique_id=29627624]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "PWA Diagnostics"
+
+[node name="PWAStatus" type="Label" parent="Background/Scroll/Content/PWACard/PWAContent" unique_id=679665400]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+
+[node name="InstallButton" type="Button" parent="Background/Scroll/Content/PWACard/PWAContent" unique_id=302184363]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"OutlineButton"
+text = "Install WeightLog"
+
+[node name="ReloadButton" type="Button" parent="Background/Scroll/Content/PWACard/PWAContent" unique_id=1493559895]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"OutlineButton"
+text = "Reload Application"
+
 [node name="Illustration" type="TextureRect" parent="Background/Scroll/Content" unique_id=316772344]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(360, 210)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
+
+[node name="InstallDialog" type="AcceptDialog" parent="." unique_id=1645500022]
+unique_name_in_owner = true
+title = "Install WeightLog"
+size = Vector2i(440, 280)
+ok_button_text = "Understood"
+dialog_autowrap = true

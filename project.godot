@@ -22,6 +22,7 @@ config/icon="uid://crnu0c0i2n3d5"
 [autoload]
 
 ThemeManager="*uid://cwhcf786g2pn2"
+WebManager="*uid://cmg77fdqatmm5"
 
 [display]
 

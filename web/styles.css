@@ -246,6 +246,18 @@ button:focus-visible {
   }
 }
 
+/* INSTALLED APPLICATION */
+@media (display-mode: standalone) {
+  body {
+    position: fixed;
+    inset: 0;
+    padding: env(safe-area-inset-top)
+             env(safe-area-inset-right)
+             env(safe-area-inset-bottom)
+             env(safe-area-inset-left);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition: none !important;

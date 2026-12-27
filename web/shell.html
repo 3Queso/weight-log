@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,6 +10,13 @@
   <title>WeightLog</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="stylesheet" href="styles.css">
+  
+  <!-- PWA CONFIGURATION -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="WeightLog">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
   $GODOT_HEAD_INCLUDE
 </head>
@@ -57,6 +63,7 @@
   <script>
     window.WEIGHTLOG_CONFIG = $GODOT_CONFIG;
   </script>
+  <script src="pwa.js"></script>
   <script src="loader.js"></script>
 </body>
 </html>
