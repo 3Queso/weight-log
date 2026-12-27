@@ -1,3 +1,14 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Generated builds
+/builds/
+
+# Local development
+__pycache__/
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

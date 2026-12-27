@@ -13,13 +13,22 @@ config_version=5
 config/name="WeightLog"
 config/description="Nutrition made measurable."
 config/version="0.1.0"
+run/main_scene="uid://dlakr30mn52qt"
 config/features=PackedStringArray("4.8", "GL Compatibility")
-config/icon="uid://b0vgey33gmtws"
+boot_splash/bg_color=Color(0.96862745, 0.9529412, 0.91764706, 1)
+boot_splash/image="uid://crnu0c0i2n3d5"
+config/icon="uid://crnu0c0i2n3d5"
+
+[autoload]
+
+ThemeManager="*uid://cwhcf786g2pn2"
 
 [display]
 
-window/size/viewport_width=1024
-window/size/viewport_height=768
+window/size/viewport_width=1280
+window/size/viewport_height=800
+window/size/window_width_override=1152
+window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

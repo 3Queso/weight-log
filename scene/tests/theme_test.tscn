@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://dlakr30mn52qt"]
+
+[ext_resource type="Theme" uid="uid://cnmd3c5l5pp3t" path="res://themes/MidnightGold.tres" id="1_1ahgm"]
+[ext_resource type="Script" uid="uid://cbt187gbn0xdu" path="res://scene/tests/theme_test.gd" id="2_os4rp"]
+
+[node name="ThemeTest" type="Control" unique_id=1613514117]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_1ahgm")
+script = ExtResource("2_os4rp")
+
+[node name="Background" type="PanelContainer" parent="." unique_id=1088735020]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"AppBackground"
+
+[node name="Scroll" type="ScrollContainer" parent="Background" unique_id=762693990]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Content" type="VBoxContainer" parent="Background/Scroll" unique_id=766165499]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Header" type="HBoxContainer" parent="Background/Scroll/Content" unique_id=440450058]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Background/Scroll/Content/Header" unique_id=2059178645]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"HeadingLabel"
+text = "Theme Lab"
+
+[node name="ThemeToggle" type="Button" parent="Background/Scroll/Content/Header" unique_id=1406917398]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"OutlineButton"
+
+[node name="Separator" type="HSeparator" parent="Background/Scroll/Content" unique_id=779253542]
+layout_mode = 2
+
+[node name="Buttons" type="GridContainer" parent="Background/Scroll/Content" unique_id=2102993606]
+layout_mode = 2
+columns = 2
+
+[node name="PrimaryButton" type="Button" parent="Background/Scroll/Content/Buttons" unique_id=161694088]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
+text = "Primary"
+
+[node name="SecondaryButton" type="Button" parent="Background/Scroll/Content/Buttons" unique_id=1581776170]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SecondaryButton"
+text = "Secondary"
+
+[node name="AccentButton" type="Button" parent="Background/Scroll/Content/Buttons" unique_id=1684562243]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"AccentButton"
+text = "Accent"
+
+[node name="OutlineButton" type="Button" parent="Background/Scroll/Content/Buttons" unique_id=1409984885]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"OutlineButton"
+text = "Outline"
+
+[node name="GhostButton" type="Button" parent="Background/Scroll/Content/Buttons" unique_id=76271772]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"GhostButton"
+text = "Ghost"
+
+[node name="DangerButton" type="Button" parent="Background/Scroll/Content/Buttons" unique_id=1774843218]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DangerButton"
+text = "Danger"
+
+[node name="DisabledButton" type="Button" parent="Background/Scroll/Content/Buttons" unique_id=2104930882]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
+disabled = true
+text = "Disabled"
+
+[node name="SuccessButton" type="Button" parent="Background/Scroll/Content/Buttons" unique_id=946079147]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Success"
+
+[node name="InputsCard" type="PanelContainer" parent="Background/Scroll/Content" unique_id=2007153541]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Inputs" type="VBoxContainer" parent="Background/Scroll/Content/InputsCard" unique_id=731198461]
+layout_mode = 2
+
+[node name="SearchInput" type="LineEdit" parent="Background/Scroll/Content/InputsCard/Inputs" unique_id=1159445652]
+layout_mode = 2
+theme_type_variation = &"SearchInput"
+placeholder_text = "Search foods..."
+
+[node name="NumberInput" type="LineEdit" parent="Background/Scroll/Content/InputsCard/Inputs" unique_id=683863729]
+layout_mode = 2
+theme_type_variation = &"NumberInput"
+placeholder_text = "Amount in grams"
+
+[node name="GoalOption" type="OptionButton" parent="Background/Scroll/Content/InputsCard/Inputs" unique_id=241781485]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="RememberCheck" type="CheckBox" parent="Background/Scroll/Content/InputsCard/Inputs" unique_id=1762305771]
+layout_mode = 2
+
+[node name="DarkSwitch" type="CheckButton" parent="Background/Scroll/Content/InputsCard/Inputs" unique_id=2137823801]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ProgressCard" type="PanelContainer" parent="Background/Scroll/Content" unique_id=99119309]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="ProgressContent" type="VBoxContainer" parent="Background/Scroll/Content/ProgressCard" unique_id=940501494]
+layout_mode = 2
+
+[node name="Calories" type="ProgressBar" parent="Background/Scroll/Content/ProgressCard/ProgressContent" unique_id=783120125]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+value = 77.0
+show_percentage = false
+
+[node name="Protein" type="ProgressBar" parent="Background/Scroll/Content/ProgressCard/ProgressContent" unique_id=389144650]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+value = 65.0
+show_percentage = false
+
+[node name="Carbs" type="ProgressBar" parent="Background/Scroll/Content/ProgressCard/ProgressContent" unique_id=1410475924]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+value = 77.0
+show_percentage = false
+
+[node name="Fat" type="ProgressBar" parent="Background/Scroll/Content/ProgressCard/ProgressContent" unique_id=1413684201]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+value = 52.0
+show_percentage = false
+
+[node name="TestSlider" type="HSlider" parent="Background/Scroll/Content/ProgressCard/ProgressContent" unique_id=1593985614]
+layout_mode = 2
+
+[node name="Illustration" type="TextureRect" parent="Background/Scroll/Content" unique_id=316772344]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 210)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
