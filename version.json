@@ -1,0 +1,10 @@
+{
+	"release_notes": [
+		"Golden Cream and Midnight Gold themes",
+		"Cross-browser PWA installation support",
+		"Offline application caching",
+		"Automatic update infrastructure"
+	],
+	"title": "Foundation Release",
+	"version": "0.1.0"
+}
