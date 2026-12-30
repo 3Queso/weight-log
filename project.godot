@@ -12,8 +12,8 @@ config_version=5
 
 config/name="WeightLog"
 config/description="Nutrition made measurable."
-config/version="0.1.0"
-run/main_scene="uid://dlakr30mn52qt"
+config/version="0.1.1"
+run/main_scene="uid://bbfe1ew7jiol7"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0.96862745, 0.9529412, 0.91764706, 1)
 boot_splash/image="uid://bon81cldbc8et"

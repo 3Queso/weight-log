@@ -80,6 +80,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="WelcomePanel" type="PanelContainer" parent="SafeArea/MainLayout/ScrollArea/Center" unique_id=201032334]
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme_type_variation = &"CardPanel"
 
