@@ -16,13 +16,14 @@ config/version="0.1.0"
 run/main_scene="uid://dlakr30mn52qt"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0.96862745, 0.9529412, 0.91764706, 1)
-boot_splash/image="uid://crnu0c0i2n3d5"
+boot_splash/image="uid://bon81cldbc8et"
 config/icon="uid://crnu0c0i2n3d5"
 
 [autoload]
 
 ThemeManager="*uid://cwhcf786g2pn2"
 WebManager="*uid://cmg77fdqatmm5"
+UpdateManager="*uid://dl5kaej67v531"
 
 [display]
 

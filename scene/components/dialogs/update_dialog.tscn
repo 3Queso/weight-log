@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://bwflspek2qrp6"]
+
+[ext_resource type="Theme" uid="uid://cnmd3c5l5pp3t" path="res://themes/MidnightGold.tres" id="1_dm5qd"]
+[ext_resource type="Script" uid="uid://bsea6gn2osy1h" path="res://scene/components/dialogs/update_dialog.gd" id="1_nbt3s"]
+
+[node name="UpdateDialog" type="Control" unique_id=1692541821]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_dm5qd")
+script = ExtResource("1_nbt3s")
+
+[node name="Dimmer" type="ColorRect" parent="." unique_id=1185206577]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1145224703]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DialogPanel" type="PanelContainer" parent="Center" unique_id=532023888]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Margin" type="MarginContainer" parent="Center/DialogPanel" unique_id=1407363369]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Content" type="VBoxContainer" parent="Center/DialogPanel/Margin" unique_id=2130079742]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="HBoxContainer" parent="Center/DialogPanel/Margin/Content" unique_id=855647202]
+layout_mode = 2
+
+[node name="UpdateIcon" type="TextureRect" parent="Center/DialogPanel/Margin/Content/Header" unique_id=1195945854]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Spacer" type="Control" parent="Center/DialogPanel/Margin/Content/Header" unique_id=1538511479]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VersionLabel" type="Label" parent="Center/DialogPanel/Margin/Content/Header" unique_id=1446990915]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+text = "v0.1.1"
+
+[node name="TitleLabel" type="Label" parent="Center/DialogPanel/Margin/Content" unique_id=1142563282]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Application update"
+horizontal_alignment = 1
+
+[node name="DescriptionLabel" type="Label" parent="Center/DialogPanel/Margin/Content" unique_id=1952479137]
+unique_name_in_owner = true
+layout_mode = 2
+text = "A new version of WeightLog is ready."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="NotesPanel" type="PanelContainer" parent="Center/DialogPanel/Margin/Content" unique_id=607227832]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="NotesMargin" type="MarginContainer" parent="Center/DialogPanel/Margin/Content/NotesPanel" unique_id=469975348]
+layout_mode = 2
+
+[node name="NotesContent" type="VBoxContainer" parent="Center/DialogPanel/Margin/Content/NotesPanel/NotesMargin" unique_id=2050030539]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NotesTitle" type="Label" parent="Center/DialogPanel/Margin/Content/NotesPanel/NotesMargin/NotesContent" unique_id=1461939994]
+layout_mode = 2
+text = "What's new"
+horizontal_alignment = 1
+
+[node name="NotesScroll" type="ScrollContainer" parent="Center/DialogPanel/Margin/Content/NotesPanel/NotesMargin/NotesContent" unique_id=1614606545]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="ReleaseNotes" type="Label" parent="Center/DialogPanel/Margin/Content/NotesPanel/NotesMargin/NotesContent/NotesScroll" unique_id=1044015852]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SmallLabel"
+text = "Release notes"
+horizontal_alignment = 1
+
+[node name="SafetyLabel" type="Label" parent="Center/DialogPanel/Margin/Content" unique_id=326282743]
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+text = "Save any unfinished work before restarting."
+horizontal_alignment = 1
+
+[node name="UpdateButton" type="Button" parent="Center/DialogPanel/Margin/Content" unique_id=510865960]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Update and restart"
+
+[node name="LaterButton" type="Button" parent="Center/DialogPanel/Margin/Content" unique_id=50295539]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"OutlineButton"
+text = "Remind me later"

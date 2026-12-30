@@ -2,6 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://cnmd3c5l5pp3t" path="res://themes/MidnightGold.tres" id="1_1ahgm"]
 [ext_resource type="Script" uid="uid://cbt187gbn0xdu" path="res://scene/tests/theme_test.gd" id="2_os4rp"]
+[ext_resource type="PackedScene" uid="uid://bwflspek2qrp6" path="res://scene/components/dialogs/update_dialog.tscn" id="3_61mf6"]
 
 [node name="ThemeTest" type="Control" unique_id=1613514117]
 layout_mode = 3
@@ -201,6 +202,37 @@ layout_mode = 2
 theme_type_variation = &"OutlineButton"
 text = "Reload Application"
 
+[node name="UpdaterCard" type="PanelContainer" parent="Background/Scroll/Content" unique_id=391639244]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="UpdaterContent" type="VBoxContainer" parent="Background/Scroll/Content/UpdaterCard" unique_id=283536130]
+layout_mode = 2
+
+[node name="UpdaterTitle" type="Label" parent="Background/Scroll/Content/UpdaterCard/UpdaterContent" unique_id=2079599268]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Update Diagnostics"
+
+[node name="UpdaterStatus" type="Label" parent="Background/Scroll/Content/UpdaterCard/UpdaterContent" unique_id=578965493]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+
+[node name="CheckUpdateButton" type="Button" parent="Background/Scroll/Content/UpdaterCard/UpdaterContent" unique_id=126297439]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"OutlineButton"
+text = "Check for updates"
+
+[node name="ViewUpdateButton" type="Button" parent="Background/Scroll/Content/UpdaterCard/UpdaterContent" unique_id=1133720016]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"OutlineButton"
+text = "View available update"
+
 [node name="Illustration" type="TextureRect" parent="Background/Scroll/Content" unique_id=316772344]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(360, 210)
@@ -214,3 +246,7 @@ title = "Install WeightLog"
 size = Vector2i(440, 280)
 ok_button_text = "Understood"
 dialog_autowrap = true
+
+[node name="UpdateDialog" parent="." unique_id=1692541821 instance=ExtResource("3_61mf6")]
+unique_name_in_owner = true
+layout_mode = 1

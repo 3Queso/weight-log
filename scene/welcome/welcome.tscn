@@ -1,0 +1,182 @@
+[gd_scene format=3 uid="uid://bbfe1ew7jiol7"]
+
+[ext_resource type="Theme" uid="uid://cnmd3c5l5pp3t" path="res://themes/MidnightGold.tres" id="1_atjxx"]
+[ext_resource type="Script" uid="uid://d0l2tsudq7y0v" path="res://scene/welcome/welcome.gd" id="2_qjynn"]
+[ext_resource type="Texture2D" uid="uid://crnu0c0i2n3d5" path="res://assets/branding/logo.svg" id="3_431tf"]
+[ext_resource type="Texture2D" uid="uid://n8ig6srtdbhm" path="res://assets/illustrations/light/welcome_hero.svg" id="4_sndrg"]
+[ext_resource type="PackedScene" uid="uid://bwflspek2qrp6" path="res://scene/components/dialogs/update_dialog.tscn" id="5_e7ma1"]
+[ext_resource type="PackedScene" uid="uid://7aaw102dc8v3" path="res://scene/components/dialogs/message_dialog.tscn" id="6_qjynn"]
+
+[node name="Welcome" type="Control" unique_id=1067800374]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_atjxx")
+script = ExtResource("2_qjynn")
+
+[node name="Background" type="ColorRect" parent="." unique_id=315298843]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SafeArea" type="MarginContainer" parent="." unique_id=1893710427]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="MainLayout" type="VBoxContainer" parent="SafeArea" unique_id=896538611]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="HBoxContainer" parent="SafeArea/MainLayout" unique_id=1138496883]
+layout_mode = 2
+
+[node name="Logo" type="TextureRect" parent="SafeArea/MainLayout/Header" unique_id=288913745]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("3_431tf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BrandLabel" type="Label" parent="SafeArea/MainLayout/Header" unique_id=656180998]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "WeightLog"
+
+[node name="Spacer" type="Control" parent="SafeArea/MainLayout/Header" unique_id=2138922200]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ThemeToggle" type="Button" parent="SafeArea/MainLayout/Header" unique_id=469348159]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"OutlineButton"
+text = "Dark mode"
+
+[node name="ScrollArea" type="ScrollContainer" parent="SafeArea/MainLayout" unique_id=170177305]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Center" type="CenterContainer" parent="SafeArea/MainLayout/ScrollArea" unique_id=1732310249]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="WelcomePanel" type="PanelContainer" parent="SafeArea/MainLayout/ScrollArea/Center" unique_id=201032334]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Content" type="VBoxContainer" parent="SafeArea/MainLayout/ScrollArea/Center/WelcomePanel" unique_id=1823240389]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Illustration" type="TextureRect" parent="SafeArea/MainLayout/ScrollArea/Center/WelcomePanel/Content" unique_id=1713814598]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+texture = ExtResource("4_sndrg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="SafeArea/MainLayout/ScrollArea/Center/WelcomePanel/Content" unique_id=449815039]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "Welcome to WeightLog"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SubtitleLabel" type="Label" parent="SafeArea/MainLayout/ScrollArea/Center/WelcomePanel/Content" unique_id=170038093]
+layout_mode = 2
+theme_type_variation = &"SubtitleLabel"
+text = "Nutrition made measurable."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Separator" type="HSeparator" parent="SafeArea/MainLayout/ScrollArea/Center/WelcomePanel/Content" unique_id=224273411]
+layout_mode = 2
+
+[node name="Features" type="VBoxContainer" parent="SafeArea/MainLayout/ScrollArea/Center/WelcomePanel/Content" unique_id=1104077957]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FeatureOne" type="Label" parent="SafeArea/MainLayout/ScrollArea/Center/WelcomePanel/Content/Features" unique_id=1735409854]
+layout_mode = 2
+theme_type_variation = &"BodyLabel"
+text = "Measure your meals by weight."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="FeatureTwo" type="Label" parent="SafeArea/MainLayout/ScrollArea/Center/WelcomePanel/Content/Features" unique_id=1243982031]
+layout_mode = 2
+theme_type_variation = &"BodyLabel"
+text = "Build your personal food library."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="FeatureThree" type="Label" parent="SafeArea/MainLayout/ScrollArea/Center/WelcomePanel/Content/Features" unique_id=109084212]
+layout_mode = 2
+theme_type_variation = &"BodyLabel"
+text = "Track your weight and nutrition goals."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="GetStartedButton" type="Button" parent="SafeArea/MainLayout/ScrollArea/Center/WelcomePanel/Content" unique_id=695180007]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Get Started"
+
+[node name="InstallButton" type="Button" parent="SafeArea/MainLayout/ScrollArea/Center/WelcomePanel/Content" unique_id=2019032880]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"OutlineButton"
+text = "Install WeightLog"
+
+[node name="HintLabel" type="Label" parent="SafeArea/MainLayout/ScrollArea/Center/WelcomePanel/Content" unique_id=1421908365]
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+text = "Your journey starts here."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="VersionLabel" type="Label" parent="SafeArea/MainLayout/ScrollArea/Center/WelcomePanel/Content" unique_id=1813623012]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+text = "WeightLog · Version 0.1.0"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="UpdateDialog" parent="." unique_id=1692541821 instance=ExtResource("5_e7ma1")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="WelcomeDialog" parent="." unique_id=1805145298 instance=ExtResource("6_qjynn")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="InstallDialog" parent="." unique_id=517558192 instance=ExtResource("6_qjynn")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1

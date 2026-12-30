@@ -88,4 +88,9 @@ static func get_palette(dark_mode: bool = false) -> Dictionary:
 
 static func get_color(key: String, dark_mode: bool = false) -> Color:
 	var palette := DARK if dark_mode else LIGHT
-	return palette.get(key, Color.WHITE)
+
+	if not palette.has(key):
+		push_warning("ThemePalette: Unknown color key '%s'." % key)
+		return Color.WHITE
+
+	return palette[key]
