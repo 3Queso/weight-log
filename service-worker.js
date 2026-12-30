@@ -1,7 +1,7 @@
 "use strict";
 
 // CONFIGURATION
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 const CACHE_PREFIX = "weightlog-app-";
 const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`;
 const BASE = self.registration.scope;
